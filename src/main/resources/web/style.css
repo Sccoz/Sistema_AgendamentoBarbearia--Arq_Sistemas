@@ -1529,3 +1529,82 @@ form input::placeholder {
 .team-booking {
   margin-top: 25px;
 }
+
+/* ===== Login ===== */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--paper);
+}
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(38, 58, 52, 0.08);
+}
+.auth-logo {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  border-radius: 14px;
+  background: var(--sidebar);
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.auth-logo span { color: var(--copper); font-size: 14px; }
+.auth-card h1 { margin: 0; font-size: 20px; letter-spacing: 0.18em; color: var(--green); }
+.auth-sub { margin: 4px 0 20px; font-size: 10px; letter-spacing: 0.2em; color: var(--muted); }
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 18px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.auth-tab {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+.auth-tab.active { background: var(--white); color: var(--green); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.auth-field { display: block; text-align: left; margin-bottom: 12px; font-weight: 600; font-size: 12px; }
+.auth-field[hidden], .auth-hint[hidden], .auth-error[hidden] { display: none; }
+.auth-field input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.auth-hint { margin: 0 0 12px; text-align: left; font-size: 11px; color: var(--muted); }
+.auth-error {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  text-align: left;
+  border-radius: 10px;
+  background: #fbeaea;
+  color: #8a2b2b;
+  font-size: 12px;
+}
+.auth-submit { width: 100%; justify-content: center; padding: 11px; }
+#logout { margin-left: 10px; }

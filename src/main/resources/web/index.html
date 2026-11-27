@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="api.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="auth.js" defer></script>
   </head>
   <body>
     <aside class="sidebar">
@@ -56,7 +57,10 @@
           <span class="demo-badge" id="connection-status" role="status"
             ><span></span> Conectando à agenda</span
           ><span class="topbar-divider"></span
-          ><span class="location">↗ &nbsp; Unidade Centro</span>
+          ><span class="location">↗ &nbsp; Unidade Centro</span
+          ><span class="topbar-divider"></span
+          ><span class="location" id="auth-user"></span>
+          <button class="button" id="logout" type="button">Sair</button>
         </div>
       </header>
       <main>

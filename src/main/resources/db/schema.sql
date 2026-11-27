@@ -8,3 +8,10 @@ CREATE TABLE IF NOT EXISTS agendamento (
     inicio TIMESTAMP NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_agendamento_barbeiro_inicio ON agendamento (barbeiro, inicio);
+
+CREATE TABLE IF NOT EXISTS usuario (
+    id VARCHAR(36) PRIMARY KEY,
+    login VARCHAR(30) NOT NULL UNIQUE,
+    nome VARCHAR(80) NOT NULL,
+    senha_hash VARCHAR(200) NOT NULL
+);

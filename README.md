@@ -118,7 +118,7 @@ Na pasta do projeto: `git init`, `git add .`, `git commit -m "Implementa agenda 
 
 ## Limites
 
-O H2 mantém dados no computador que executa o Java. Não há autenticação de clientes nem compartilhamento do banco entre computadores. Sistema e console são destinados ao uso acadêmico local. Agendamentos antigos que só existiam na memória não são recuperáveis depois do encerramento daquela versão.
+O H2 mantém dados no computador que executa o Java. O login é do tipo acadêmico: cadastro aberto, sessão em memória e HTTP local (sem HTTPS). Não há compartilhamento do banco entre computadores. Sistema e console são destinados ao uso acadêmico local. Agendamentos antigos que só existiam na memória não são recuperáveis depois do encerramento daquela versão.
 
 ## Verificação manual
 
@@ -150,3 +150,32 @@ para que a interface não precise deduzir o contrato a partir dos nomes.
 Para conferir: crie um agendamento em uma data futura, recarregue e confirme que ele
 permanece na agenda. Encerre e reabra o Java na mesma pasta e confira novamente.
 Cancelar pelo site remove o registro do banco. Não apague a pasta `data`.
+
+## Login e autenticação (nova versão)
+
+Tudo continua igual; agora é preciso entrar para usar a agenda.
+
+1. Abra http://localhost:8080. Sem sessão, você é levado para `/login.html`.
+2. Na primeira vez, use a aba **Criar conta** (nome, usuário e senha de 8+ caracteres). A conta já entra logada.
+3. Depois use **Entrar**. O botão **Sair** fica no topo da agenda.
+
+### Como funciona
+- `domain/Usuario`: guarda login, nome e **hash** da senha (nunca a senha).
+- `application/service/AutenticacaoService`: cadastro, login, sessão (8 horas) e logout. Depende só das portas `UsuarioRepository` e `SenhaHasher`.
+- `infrastructure/security/Pbkdf2SenhaHasher`: PBKDF2-HMAC-SHA256, 120 mil iterações e sal aleatório.
+- `infrastructure/persistence/JdbcUsuarioRepository`: SQL da tabela `usuario` (criada por `schema.sql`, sem apagar dados).
+- `presentation/http/AuthController`: `/api/auth/cadastro`, `/login`, `/logout` e `/me`.
+- `presentation/http/AuthFilter`: responde **401** em `/api/*` (agendamentos) sem sessão válida.
+- Sessão por cookie `navalha_sessao` com `HttpOnly` e `SameSite=Strict`. O JavaScript não lê o token.
+- Após 5 senhas erradas para o mesmo usuário, o login fica bloqueado por 5 minutos (429).
+- As sessões ficam na memória: reiniciar o Java desloga todo mundo. Os usuários ficam no H2 (`data/`).
+- A agenda é compartilhada: todo usuário logado vê e cancela os mesmos agendamentos.
+
+| Método e rota | Entrada / comportamento |
+|---|---|
+| POST `/api/auth/cadastro` | Formulário: nome, login, senha. 201 e abre sessão |
+| POST `/api/auth/login` | Formulário: login, senha. 200 e abre sessão; 401 se inválido |
+| POST `/api/auth/logout` | 204 e encerra a sessão |
+| GET `/api/auth/me` | 200 com nome e login; 401 sem sessão |
+
+Para ver os usuários no console H2: `SELECT id, login, nome FROM usuario;`

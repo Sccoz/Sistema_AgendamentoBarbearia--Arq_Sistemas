@@ -11,6 +11,9 @@ public final class StaticController implements HttpHandler {
         assets.put("/style.css", "text/css; charset=utf-8");
         assets.put("/app.js", "application/javascript; charset=utf-8");
         assets.put("/api.js", "application/javascript; charset=utf-8");
+        assets.put("/auth.js", "application/javascript; charset=utf-8");
+        assets.put("/login.html", "text/html; charset=utf-8");
+        assets.put("/login.js", "application/javascript; charset=utf-8");
     }
     @Override public void handle(HttpExchange e) throws IOException {
         try {

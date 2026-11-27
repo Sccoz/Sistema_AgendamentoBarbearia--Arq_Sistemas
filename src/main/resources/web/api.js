@@ -4,7 +4,12 @@ const NavalhaApi = (() => {
     let response;
     try {
       response = await fetch(`/api/${path}`, { cache: "no-store", ...options });
-    } catch {
+      if (response.status === 401) {
+        window.location.replace("/login.html");
+        throw new Error("Sessão expirada. Redirecionando para o login.");
+      }
+    } catch (error) {
+      if (response && response.status === 401) throw error;
       throw new Error(
         "Não foi possível acessar o servidor. Verifique se o Java está executando.",
       );
